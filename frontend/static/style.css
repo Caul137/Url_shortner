@@ -1,0 +1,202 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: rgb(45, 45, 46);
+    height: 100vh;
+}
+
+
+.main-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+}
+
+/* -----------------------------------------------------------
+   JANELA/BARRA LATERAL ESQUERDA
+----------------------------------------------------------- */
+.sidebar {
+    width: 350px;
+    background-color: #ffffff;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+}
+
+.sidebar h2 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #007bff;
+}
+
+
+.url-list {
+    flex: 1;
+    overflow-y: auto; 
+    padding-right: 5px;
+}
+
+
+.url-list::-webkit-scrollbar {
+    width: 6px;
+}
+.url-list::-webkit-scrollbar-thumb {
+    background-color: #ccc;
+    border-radius: 4px;
+}
+
+
+.url-item {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.url-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.url-info {
+    display: flex;
+    flex-direction: column;
+    max-width: 70%;
+}
+
+.short-link {
+    font-weight: 600;
+    color: #007bff;
+    font-size: 0.95rem;
+    word-break: break-all;
+}
+
+.original-link {
+    font-size: 0.8rem;
+    color: #6c757d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; 
+    margin-top: 4px;
+}
+
+/* Botões de Ação */
+.url-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-redirect, .btn-delete {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.btn-redirect {
+    background-color: #e2f0fe;
+    color: #007bff;
+}
+.btn-redirect:hover {
+    background-color: #007bff;
+    color: #fff;
+}
+
+.btn-delete {
+    background-color: #fde8e8;
+    color: #dc3545;
+}
+.btn-delete:hover {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.empty-list {
+    text-align: center;
+    color: #999;
+    font-size: 0.9rem;
+    margin-top: 20px;
+}
+
+/* -----------------------------------------------------------
+   CONTEÚDO PRINCIPAL (ENCURTADOR)
+----------------------------------------------------------- */
+.main-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.container {
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.container h1 {
+    margin-bottom: 25px;
+    color: #222;
+    font-size: 1.8rem;
+}
+
+.container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.container input {
+    padding: 14px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.container input:focus {
+    border-color: #007bff;
+}
+
+.container button {
+    padding: 14px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.container button:hover {
+    background-color: #0056b3;
+}

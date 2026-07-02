@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+
+<div class="main-wrapper">
+    <aside class="sidebar">
+        <h2>URLs Encurtadas</h2>
+        <div class="url-list">
+            
+            
+            {% if urls %}
+                {% for url in urls %}
+                <div class="url-item">
+                    <div class="url-info">
+                        <span class="short-link">localhost:5000/{{ url.id }}</span>
+                        <span class="original-link" title="{{ url.original_url }}">{{ url.original_url }}</span>
+                    </div>
+                    <div class="url-actions">
+                        <a href="/{{ url.id }}" target="_blank" class="btn-redirect" title="Acessar URL">➜</a>
+                        
+                        <form action="/delete/{{ url.id }}" method="POST" style="display: inline;">
+                            <button type="submit" class="btn-delete" title="Apagar" onclick="return confirm('Tem certeza que deseja apagar?')">✕</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-list">Nenhuma URL encurtada ainda.</p>
+            {% endif %}
+
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>Encurtador de URL</h1>
+            <form action="/shorten" method="POST">
+                <input type="text" name="url" placeholder="Cole sua URL aqui..." required>
+                <button type="submit">Encurtar</button>
+            </form>
+            {% if last_url %}
+        <div class="result-box" style="margin-top: 20px; padding: 15px; background: #e2f0fe; border-radius: 8px;">
+            <p style="color: #333; font-size: 0.9rem; margin-bottom: 5px;">Ultima Url encuratada:</p>
+            <a href="{{ last_url }}" target="_blank" style="color: #007bff; font-weight: bold; text-decoration: none; font-size: 1.2rem;">
+                {{ last_url }}
+            </a>
+        </div>
+    {% endif %}
+        </div>
+    </main>
+</div>
+
+</body>
+</html>
